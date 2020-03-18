@@ -1,0 +1,53 @@
+When a chat message starts with the '!' character, it will be parsed as a ToolkitChatCommand.
+
+## Creating A New Commmand
+
+In your mod, if you haven't already, create a new Folder called Defs. Create a new xml file for commands. The ToolkitCore by default stores its command definitions under Defs/Commands/Commands.xml.
+
+As an example, ToolkitCore provides a !hello command which outputs "Hello World"  into the chat. It can only be used by broadcasters for testing purposes. You can use this as a base for writing  your new command.
+
+```
+<Defs>
+  <ToolkitCore.Models.ToolkitChatCommand>
+    <defName>HelloWorld</defName>
+    <commandText>hello</commandText>
+    <enabled>true</enabled>
+    <commandClass>ToolkitCore.CommandMethods.HelloWorld</commandClass>
+    <requiresMod>false</requiresMod>
+    <requiresBroadcaster>true</requiresBroadcaster>
+  </ToolkitCore.Models.ToolkitChatCommand>
+</Defs>
+```
+
+## Command Methods
+
+Now that we've defined our command, lets make it do something. ToolkitCore provides an abstract object called ToolkitCore.Models.CommandMethod. Here is the class from the HelloWorld command.
+
+```
+namespace ToolkitCore.CommandMethods
+{
+    public class HelloWorld : CommandMethod
+    {
+        public HelloWorld(ToolkitChatCommand command) : base(command)
+        {
+            
+        }
+
+        public override bool CanExecute(ChatMessage message)
+        {
+            if (!base.CanExecute(message)) return false;
+
+            return true;
+        }
+
+        public override void Execute(ChatCommand chatCommand)
+        {
+            MessageQueue.messageQueue.Enqueue("Hello World!");
+        }
+    }
+}
+```
+
+In your xml definition for the command, make sure to update the commandClass to not use the HelloWorld example. Remember to include your namespace.
+
+> <commandClass>**ToolkitCore.CommandMethods.** HelloWorld</commandClass>
