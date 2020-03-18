@@ -33,9 +33,9 @@ namespace ToolkitCore.CommandMethods
             
         }
 
-        public override bool CanExecute(ChatMessage message)
+        public override bool CanExecute(ChatCommand chatCommand)
         {
-            if (!base.CanExecute(message)) return false;
+            if (!base.CanExecute(chatCommand)) return false;
 
             return true;
         }
@@ -51,3 +51,7 @@ namespace ToolkitCore.CommandMethods
 In your xml definition for the command, make sure to update the commandClass to not use the HelloWorld example. Remember to include your namespace.
 
 > <commandClass>**ToolkitCore.CommandMethods.** HelloWorld</commandClass>
+
+## TwitchLib.Client.Models.ChatCommand
+
+If you need to further parse the command, you should check properties in the [ChatCommand](https://swiftyspiffy.com/TwitchLib/Client/class_twitch_lib_1_1_client_1_1_models_1_1_chat_command.html) and [ChatMessage](https://swiftyspiffy.com/TwitchLib/Client/class_twitch_lib_1_1_client_1_1_models_1_1_chat_message.html) objects.
