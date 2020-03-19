@@ -33,6 +33,7 @@ namespace ToolkitCore.CommandMethods
             
         }
 
+        // You can omit this method, it does not need to be overridden. If you do however, make sure to keep the base method  to check for viewer privileges  
         public override bool CanExecute(ChatCommand chatCommand)
         {
             if (!base.CanExecute(chatCommand)) return false;
