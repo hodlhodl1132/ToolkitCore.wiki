@@ -28,22 +28,22 @@ namespace ToolkitCore.CommandMethods
 {
     public class HelloWorld : CommandMethod
     {
-        public HelloWorld(ToolkitChatCommand command) : base(command)
+        public HelloWorld(ITwitchCommand twitchCommand) : base(twitchCommand)
         {
             
         }
 
         // You can omit this method, it does not need to be overridden. If you do however, make sure to keep the base method  to check for viewer privileges  
-        public override bool CanExecute(ChatCommand chatCommand)
+        public override bool CanExecute(ITwitchCommand twitchCommand)
         {
-            if (!base.CanExecute(chatCommand)) return false;
+            if (!base.CanExecute(twitchCommand)) return false;
 
             return true;
         }
 
-        public override void Execute(ChatCommand chatCommand)
+        public override void Execute(ITwitchCommand twitchCommand)
         {
-            MessageQueue.messageQueue.Enqueue("Hello World!");
+            TwitchWrapper.SendChatMessage("Hello World!");
         }
     }
 }
