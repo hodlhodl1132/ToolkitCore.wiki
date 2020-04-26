@@ -13,7 +13,7 @@ First make a Def file to define your addon in ToolkitCore.
 </Defs>
 ```
 
-Make sure to change the `menuClass` property to your Method you define in the next step.
+Make sure to change the `menuClass` property to the Method you define in the next step.
 
 Create a class that uses interface `ToolkitCore.Interfaces.IAddonMenu` which a MenuOptions method. You can add multiple FloatMenuOptions to a list that will be used in the Quick Menu. Use them to open a new window or execute an action.
 
