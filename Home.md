@@ -16,3 +16,4 @@ Github Releases - None currently
 # Developer Pages
 ***
 * [Chat Commands](https://github.com/hodldeeznuts/ToolkitCore/wiki/Toolkit-Chat-Commands)
+* [Quick Menu](https://github.com/hodldeeznuts/ToolkitCore/wiki/Quick-Menu-%5BDev%5D)
