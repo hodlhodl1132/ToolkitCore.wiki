@@ -12,6 +12,7 @@ Github Releases - None currently
 # Addons
 ***
 * [Pawn Queue](https://github.com/hodldeeznuts/ToolkitPawnQueue/wiki)
+* [Bit Goals](https://github.com/hodldeeznuts/ToolkitBitGoals/wiki)
 
 # Developer Pages
 ***
