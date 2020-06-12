@@ -1,21 +1,10 @@
 <a name='assembly'></a>
-# ToolkitCore (In Progress)
+# ToolkitCore
 
 ## Contents
 
 - [AddonMenu](#T-ToolkitCore-AddonMenu 'ToolkitCore.AddonMenu')
   - [ToolkitCore#Interfaces#IAddonMenu#MenuOptions()](#M-ToolkitCore-AddonMenu-ToolkitCore#Interfaces#IAddonMenu#MenuOptions 'ToolkitCore.AddonMenu.ToolkitCore#Interfaces#IAddonMenu#MenuOptions')
-- [ChatCommandEvent](#T-ToolkitCore-Models-Mixer-ChatCommandEvent 'ToolkitCore.Models.Mixer.ChatCommandEvent')
-  - [Command()](#M-ToolkitCore-Models-Mixer-ChatCommandEvent-Command 'ToolkitCore.Models.Mixer.ChatCommandEvent.Command')
-  - [Parameters()](#M-ToolkitCore-Models-Mixer-ChatCommandEvent-Parameters 'ToolkitCore.Models.Mixer.ChatCommandEvent.Parameters')
-- [ChatMessageEvent](#T-ToolkitCore-Models-Mixer-ChatMessageEvent 'ToolkitCore.Models.Mixer.ChatMessageEvent')
-  - [IsBroadcaster()](#M-ToolkitCore-Models-Mixer-ChatMessageEvent-IsBroadcaster 'ToolkitCore.Models.Mixer.ChatMessageEvent.IsBroadcaster')
-  - [IsModerator()](#M-ToolkitCore-Models-Mixer-ChatMessageEvent-IsModerator 'ToolkitCore.Models.Mixer.ChatMessageEvent.IsModerator')
-  - [Message()](#M-ToolkitCore-Models-Mixer-ChatMessageEvent-Message 'ToolkitCore.Models.Mixer.ChatMessageEvent.Message')
-  - [Service()](#M-ToolkitCore-Models-Mixer-ChatMessageEvent-Service 'ToolkitCore.Models.Mixer.ChatMessageEvent.Service')
-  - [UserId()](#M-ToolkitCore-Models-Mixer-ChatMessageEvent-UserId 'ToolkitCore.Models.Mixer.ChatMessageEvent.UserId')
-  - [Username()](#M-ToolkitCore-Models-Mixer-ChatMessageEvent-Username 'ToolkitCore.Models.Mixer.ChatMessageEvent.Username')
-  - [Whisper()](#M-ToolkitCore-Models-Mixer-ChatMessageEvent-Whisper 'ToolkitCore.Models.Mixer.ChatMessageEvent.Whisper')
 - [CommandInterfaceBase](#T-ToolkitCore-CommandInterfaceBase 'ToolkitCore.CommandInterfaceBase')
   - [ParseCommand(command)](#M-ToolkitCore-CommandInterfaceBase-ParseCommand-ToolkitCore-Interfaces-ICommand- 'ToolkitCore.CommandInterfaceBase.ParseCommand(ToolkitCore.Interfaces.ICommand)')
 - [CommandMethod](#T-ToolkitCore-Models-CommandMethod 'ToolkitCore.Models.CommandMethod')
@@ -46,12 +35,56 @@
   - [UserId()](#M-ToolkitCore-Interfaces-IMessage-UserId 'ToolkitCore.Interfaces.IMessage.UserId')
   - [Username()](#M-ToolkitCore-Interfaces-IMessage-Username 'ToolkitCore.Interfaces.IMessage.Username')
   - [Whisper()](#M-ToolkitCore-Interfaces-IMessage-Whisper 'ToolkitCore.Interfaces.IMessage.Whisper')
+- [MessageInterface](#T-ToolkitCore-Utilities-MessageInterface 'ToolkitCore.Utilities.MessageInterface')
+  - [ParseMessage(message)](#M-ToolkitCore-Utilities-MessageInterface-ParseMessage-ToolkitCore-Interfaces-IMessage- 'ToolkitCore.Utilities.MessageInterface.ParseMessage(ToolkitCore.Interfaces.IMessage)')
 - [MessageInterfaceBase](#T-ToolkitCore-MessageInterfaceBase 'ToolkitCore.MessageInterfaceBase')
   - [ParseMessage(message)](#M-ToolkitCore-MessageInterfaceBase-ParseMessage-ToolkitCore-Interfaces-IMessage- 'ToolkitCore.MessageInterfaceBase.ParseMessage(ToolkitCore.Interfaces.IMessage)')
+- [MessageSender](#T-ToolkitCore-Utilities-MessageSender 'ToolkitCore.Utilities.MessageSender')
+  - [SendMessage(message,service,whisper)](#M-ToolkitCore-Utilities-MessageSender-SendMessage-System-String,ToolkitCore-Models-Services-Service,System-Boolean- 'ToolkitCore.Utilities.MessageSender.SendMessage(System.String,ToolkitCore.Models.Services.Service,System.Boolean)')
+- [MixerChatCommandEvent](#T-ToolkitCore-Models-Mixer-MixerChatCommandEvent 'ToolkitCore.Models.Mixer.MixerChatCommandEvent')
+  - [Command()](#M-ToolkitCore-Models-Mixer-MixerChatCommandEvent-Command 'ToolkitCore.Models.Mixer.MixerChatCommandEvent.Command')
+  - [Parameters()](#M-ToolkitCore-Models-Mixer-MixerChatCommandEvent-Parameters 'ToolkitCore.Models.Mixer.MixerChatCommandEvent.Parameters')
+- [MixerChatMessageEvent](#T-ToolkitCore-Models-Mixer-MixerChatMessageEvent 'ToolkitCore.Models.Mixer.MixerChatMessageEvent')
+  - [IsBroadcaster()](#M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-IsBroadcaster 'ToolkitCore.Models.Mixer.MixerChatMessageEvent.IsBroadcaster')
+  - [IsModerator()](#M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-IsModerator 'ToolkitCore.Models.Mixer.MixerChatMessageEvent.IsModerator')
+  - [Message()](#M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-Message 'ToolkitCore.Models.Mixer.MixerChatMessageEvent.Message')
+  - [Service()](#M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-Service 'ToolkitCore.Models.Mixer.MixerChatMessageEvent.Service')
+  - [UserId()](#M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-UserId 'ToolkitCore.Models.Mixer.MixerChatMessageEvent.UserId')
+  - [Username()](#M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-Username 'ToolkitCore.Models.Mixer.MixerChatMessageEvent.Username')
+  - [Whisper()](#M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-Whisper 'ToolkitCore.Models.Mixer.MixerChatMessageEvent.Whisper')
+- [Service](#T-ToolkitCore-Models-Services-Service 'ToolkitCore.Models.Services.Service')
+  - [Mixer](#F-ToolkitCore-Models-Services-Service-Mixer 'ToolkitCore.Models.Services.Service.Mixer')
+  - [Twitch](#F-ToolkitCore-Models-Services-Service-Twitch 'ToolkitCore.Models.Services.Service.Twitch')
+- [Services](#T-ToolkitCore-Models-Services 'ToolkitCore.Models.Services')
+- [TCText](#T-ToolkitCore-Utilities-TCText 'ToolkitCore.Utilities.TCText')
+  - [BigText(str)](#M-ToolkitCore-Utilities-TCText-BigText-System-String- 'ToolkitCore.Utilities.TCText.BigText(System.String)')
+  - [ColoredText(str,color)](#M-ToolkitCore-Utilities-TCText-ColoredText-System-String,UnityEngine-Color- 'ToolkitCore.Utilities.TCText.ColoredText(System.String,UnityEngine.Color)')
+- [ToolkitAddon](#T-ToolkitCore-Models-ToolkitAddon 'ToolkitCore.Models.ToolkitAddon')
+  - [menuClass](#F-ToolkitCore-Models-ToolkitAddon-menuClass 'ToolkitCore.Models.ToolkitAddon.menuClass')
+  - [GetAddonMenu()](#M-ToolkitCore-Models-ToolkitAddon-GetAddonMenu 'ToolkitCore.Models.ToolkitAddon.GetAddonMenu')
+- [ToolkitCoreSettings](#T-ToolkitCore-ToolkitCoreSettings 'ToolkitCore.ToolkitCoreSettings')
+  - [allowWhispers](#F-ToolkitCore-ToolkitCoreSettings-allowWhispers 'ToolkitCore.ToolkitCoreSettings.allowWhispers')
+  - [forceWhispers](#F-ToolkitCore-ToolkitCoreSettings-forceWhispers 'ToolkitCore.ToolkitCoreSettings.forceWhispers')
+  - [mixerConnectOnStartup](#F-ToolkitCore-ToolkitCoreSettings-mixerConnectOnStartup 'ToolkitCore.ToolkitCoreSettings.mixerConnectOnStartup')
+  - [mixerUsername](#F-ToolkitCore-ToolkitCoreSettings-mixerUsername 'ToolkitCore.ToolkitCoreSettings.mixerUsername')
+  - [sendMessageToChatOnStartup](#F-ToolkitCore-ToolkitCoreSettings-sendMessageToChatOnStartup 'ToolkitCore.ToolkitCoreSettings.sendMessageToChatOnStartup')
+  - [twitchBotUsername](#F-ToolkitCore-ToolkitCoreSettings-twitchBotUsername 'ToolkitCore.ToolkitCoreSettings.twitchBotUsername')
+  - [twitchChannelUsername](#F-ToolkitCore-ToolkitCoreSettings-twitchChannelUsername 'ToolkitCore.ToolkitCoreSettings.twitchChannelUsername')
+  - [twitchConnectOnStartup](#F-ToolkitCore-ToolkitCoreSettings-twitchConnectOnStartup 'ToolkitCore.ToolkitCoreSettings.twitchConnectOnStartup')
+- [Viewer](#T-ToolkitCore-Models-Viewer 'ToolkitCore.Models.Viewer')
+  - [#ctor()](#M-ToolkitCore-Models-Viewer-#ctor 'ToolkitCore.Models.Viewer.#ctor')
+  - [LastSeenAt](#P-ToolkitCore-Models-Viewer-LastSeenAt 'ToolkitCore.Models.Viewer.LastSeenAt')
+  - [Service](#P-ToolkitCore-Models-Viewer-Service 'ToolkitCore.Models.Viewer.Service')
+  - [UserId](#P-ToolkitCore-Models-Viewer-UserId 'ToolkitCore.Models.Viewer.UserId')
+  - [Username](#P-ToolkitCore-Models-Viewer-Username 'ToolkitCore.Models.Viewer.Username')
+  - [LastSeen()](#M-ToolkitCore-Models-Viewer-LastSeen 'ToolkitCore.Models.Viewer.LastSeen')
 - [ViewerController](#T-ToolkitCore-Controllers-ViewerController 'ToolkitCore.Controllers.ViewerController')
   - [CreateViewer(service,username,userId)](#M-ToolkitCore-Controllers-ViewerController-CreateViewer-ToolkitCore-Models-Services-Service,System-String,System-Int32- 'ToolkitCore.Controllers.ViewerController.CreateViewer(ToolkitCore.Models.Services.Service,System.String,System.Int32)')
   - [GetViewer(service,username)](#M-ToolkitCore-Controllers-ViewerController-GetViewer-ToolkitCore-Models-Services-Service,System-String- 'ToolkitCore.Controllers.ViewerController.GetViewer(ToolkitCore.Models.Services.Service,System.String)')
   - [ViewerExists(service,username)](#M-ToolkitCore-Controllers-ViewerController-ViewerExists-ToolkitCore-Models-Services-Service,System-String- 'ToolkitCore.Controllers.ViewerController.ViewerExists(ToolkitCore.Models.Services.Service,System.String)')
+- [ViewerList](#T-ToolkitCore-Models-ViewerList 'ToolkitCore.Models.ViewerList')
+  - [All](#P-ToolkitCore-Models-ViewerList-All 'ToolkitCore.Models.ViewerList.All')
+  - [Instance](#P-ToolkitCore-Models-ViewerList-Instance 'ToolkitCore.Models.ViewerList.Instance')
 
 <a name='T-ToolkitCore-AddonMenu'></a>
 ## AddonMenu `type`
@@ -74,163 +107,6 @@ Generates a list of FloatMenuOptions for quick access to ToolkitCore windows/fun
 ##### Returns
 
 A list of FloatMenuOptions
-
-##### Parameters
-
-This method has no parameters.
-
-<a name='T-ToolkitCore-Models-Mixer-ChatCommandEvent'></a>
-## ChatCommandEvent `type`
-
-##### Namespace
-
-ToolkitCore.Models.Mixer
-
-##### Summary
-
-Main class for implementing ICommand Interface for Mixer Chat Commands
-
-<a name='M-ToolkitCore-Models-Mixer-ChatCommandEvent-Command'></a>
-### Command() `method`
-
-##### Summary
-
-Method for getting the first string of the message without the prefixed exclamation point
-
-##### Returns
-
-First string of the command
-
-##### Parameters
-
-This method has no parameters.
-
-<a name='M-ToolkitCore-Models-Mixer-ChatCommandEvent-Parameters'></a>
-### Parameters() `method`
-
-##### Summary
-
-Method for getting the message as a list of strings separated by spaces
-
-##### Returns
-
-List of strings from command
-
-##### Parameters
-
-This method has no parameters.
-
-<a name='T-ToolkitCore-Models-Mixer-ChatMessageEvent'></a>
-## ChatMessageEvent `type`
-
-##### Namespace
-
-ToolkitCore.Models.Mixer
-
-##### Summary
-
-Main class for implementing IMessage Interface for Mixer Chat Messages
-
-<a name='M-ToolkitCore-Models-Mixer-ChatMessageEvent-IsBroadcaster'></a>
-### IsBroadcaster() `method`
-
-##### Summary
-
-Method for retrieving whether user who send the message is the broadcaster of the channel the message originated from
-
-##### Returns
-
-Broadcaster Bool
-
-##### Parameters
-
-This method has no parameters.
-
-<a name='M-ToolkitCore-Models-Mixer-ChatMessageEvent-IsModerator'></a>
-### IsModerator() `method`
-
-##### Summary
-
-Method for retreiving whether user who sent the message is a moderator of the channel the message originated from
-
-##### Returns
-
-Moderator Bool
-
-##### Parameters
-
-This method has no parameters.
-
-<a name='M-ToolkitCore-Models-Mixer-ChatMessageEvent-Message'></a>
-### Message() `method`
-
-##### Summary
-
-Method for retrieving raw text from message
-
-##### Returns
-
-Message String
-
-##### Parameters
-
-This method has no parameters.
-
-<a name='M-ToolkitCore-Models-Mixer-ChatMessageEvent-Service'></a>
-### Service() `method`
-
-##### Summary
-
-Method for retrieving which service the message originated from
-
-##### Returns
-
-Service Enum
-
-##### Parameters
-
-This method has no parameters.
-
-<a name='M-ToolkitCore-Models-Mixer-ChatMessageEvent-UserId'></a>
-### UserId() `method`
-
-##### Summary
-
-Method for retrieving unique numerical identfier of user who sent the message
-
-##### Returns
-
-Userid Integer
-
-##### Parameters
-
-This method has no parameters.
-
-<a name='M-ToolkitCore-Models-Mixer-ChatMessageEvent-Username'></a>
-### Username() `method`
-
-##### Summary
-
-Method for retrieving username of the user who sent the message
-
-##### Returns
-
-Username String
-
-##### Parameters
-
-This method has no parameters.
-
-<a name='M-ToolkitCore-Models-Mixer-ChatMessageEvent-Whisper'></a>
-### Whisper() `method`
-
-##### Summary
-
-Method for retrieving whether the message was a whisper
-
-##### Returns
-
-Whisper Bool
 
 ##### Parameters
 
@@ -633,6 +509,31 @@ A bool of whether the message whas a whisper
 
 This method has no parameters.
 
+<a name='T-ToolkitCore-Utilities-MessageInterface'></a>
+## MessageInterface `type`
+
+##### Namespace
+
+ToolkitCore.Utilities
+
+##### Summary
+
+Class that inherits from MessageInterfaceBase that creates and updates Viewer Objects, and Logs messages sent from viewer
+
+<a name='M-ToolkitCore-Utilities-MessageInterface-ParseMessage-ToolkitCore-Interfaces-IMessage-'></a>
+### ParseMessage(message) `method`
+
+##### Summary
+
+Method for Checking if a Viewer exists and if not creating that Viewer
+Log all messages sent by that Viewer
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| message | [ToolkitCore.Interfaces.IMessage](#T-ToolkitCore-Interfaces-IMessage 'ToolkitCore.Interfaces.IMessage') |  |
+
 <a name='T-ToolkitCore-MessageInterfaceBase'></a>
 ## MessageInterfaceBase `type`
 
@@ -656,6 +557,440 @@ An abstract method for recieving messages which includes info related to that me
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | message | [ToolkitCore.Interfaces.IMessage](#T-ToolkitCore-Interfaces-IMessage 'ToolkitCore.Interfaces.IMessage') | An interface with methods from chat messages |
+
+<a name='T-ToolkitCore-Utilities-MessageSender'></a>
+## MessageSender `type`
+
+##### Namespace
+
+ToolkitCore.Utilities
+
+##### Summary
+
+Main Class for Sending Messages to Streaming Platforms
+
+<a name='M-ToolkitCore-Utilities-MessageSender-SendMessage-System-String,ToolkitCore-Models-Services-Service,System-Boolean-'></a>
+### SendMessage(message,service,whisper) `method`
+
+##### Summary
+
+Method for sending messages to streaming platforms
+
+##### Returns
+
+Bool indicating whether message has been sent
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| message | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | String of the message to send |
+| service | [ToolkitCore.Models.Services.Service](#T-ToolkitCore-Models-Services-Service 'ToolkitCore.Models.Services.Service') | Service Enum of which streaming platform to send to |
+| whisper | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | Bool of whether should send as a whisper |
+
+<a name='T-ToolkitCore-Models-Mixer-MixerChatCommandEvent'></a>
+## MixerChatCommandEvent `type`
+
+##### Namespace
+
+ToolkitCore.Models.Mixer
+
+##### Summary
+
+Main class for implementing ICommand Interface for Mixer Chat Commands
+
+<a name='M-ToolkitCore-Models-Mixer-MixerChatCommandEvent-Command'></a>
+### Command() `method`
+
+##### Summary
+
+Method for getting the first string of the message without the prefixed exclamation point
+
+##### Returns
+
+First string of the command
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-ToolkitCore-Models-Mixer-MixerChatCommandEvent-Parameters'></a>
+### Parameters() `method`
+
+##### Summary
+
+Method for getting the message as a list of strings separated by spaces
+
+##### Returns
+
+List of strings from command
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='T-ToolkitCore-Models-Mixer-MixerChatMessageEvent'></a>
+## MixerChatMessageEvent `type`
+
+##### Namespace
+
+ToolkitCore.Models.Mixer
+
+##### Summary
+
+Main class for implementing IMessage Interface for Mixer Chat Messages
+
+<a name='M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-IsBroadcaster'></a>
+### IsBroadcaster() `method`
+
+##### Summary
+
+Method for retrieving whether user who send the message is the broadcaster of the channel the message originated from
+
+##### Returns
+
+Broadcaster Bool
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-IsModerator'></a>
+### IsModerator() `method`
+
+##### Summary
+
+Method for retreiving whether user who sent the message is a moderator of the channel the message originated from
+
+##### Returns
+
+Moderator Bool
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-Message'></a>
+### Message() `method`
+
+##### Summary
+
+Method for retrieving raw text from message
+
+##### Returns
+
+Message String
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-Service'></a>
+### Service() `method`
+
+##### Summary
+
+Method for retrieving which service the message originated from
+
+##### Returns
+
+Service Enum
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-UserId'></a>
+### UserId() `method`
+
+##### Summary
+
+Method for retrieving unique numerical identfier of user who sent the message
+
+##### Returns
+
+Userid Integer
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-Username'></a>
+### Username() `method`
+
+##### Summary
+
+Method for retrieving username of the user who sent the message
+
+##### Returns
+
+Username String
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-ToolkitCore-Models-Mixer-MixerChatMessageEvent-Whisper'></a>
+### Whisper() `method`
+
+##### Summary
+
+Method for retrieving whether the message was a whisper
+
+##### Returns
+
+Whisper Bool
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='T-ToolkitCore-Models-Services-Service'></a>
+## Service `type`
+
+##### Namespace
+
+ToolkitCore.Models.Services
+
+##### Summary
+
+Enum for defining different streaming platforms
+
+<a name='F-ToolkitCore-Models-Services-Service-Mixer'></a>
+### Mixer `constants`
+
+##### Summary
+
+Enum value for objects related to mixer
+
+<a name='F-ToolkitCore-Models-Services-Service-Twitch'></a>
+### Twitch `constants`
+
+##### Summary
+
+Enum value for objects related to twitch
+
+<a name='T-ToolkitCore-Models-Services'></a>
+## Services `type`
+
+##### Namespace
+
+ToolkitCore.Models
+
+##### Summary
+
+Main class for defining enum for different streaming platforms
+
+<a name='T-ToolkitCore-Utilities-TCText'></a>
+## TCText `type`
+
+##### Namespace
+
+ToolkitCore.Utilities
+
+##### Summary
+
+Main Class for Rich Formatted Text
+
+<a name='M-ToolkitCore-Utilities-TCText-BigText-System-String-'></a>
+### BigText(str) `method`
+
+##### Summary
+
+Method for making string show as size 32 text
+
+##### Returns
+
+Text String with Size 32 Formatting
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| str | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Text String to enlarge |
+
+<a name='M-ToolkitCore-Utilities-TCText-ColoredText-System-String,UnityEngine-Color-'></a>
+### ColoredText(str,color) `method`
+
+##### Summary
+
+Method for making string show as different color
+
+##### Returns
+
+Text String with Provided Color Formatting
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| str | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Text String to Colorize |
+| color | [UnityEngine.Color](#T-UnityEngine-Color 'UnityEngine.Color') | Color to change text to |
+
+<a name='T-ToolkitCore-Models-ToolkitAddon'></a>
+## ToolkitAddon `type`
+
+##### Namespace
+
+ToolkitCore.Models
+
+##### Summary
+
+Main class for defining an addon for ToolkitCore
+
+<a name='F-ToolkitCore-Models-ToolkitAddon-menuClass'></a>
+### menuClass `constants`
+
+##### Summary
+
+Field for Type of object that implements IAddonMenu interface
+
+<a name='M-ToolkitCore-Models-ToolkitAddon-GetAddonMenu'></a>
+### GetAddonMenu() `method`
+
+##### Summary
+
+Method that returns an instance of the type of menuClass
+
+##### Returns
+
+Addon IAddonMenu
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='T-ToolkitCore-ToolkitCoreSettings'></a>
+## ToolkitCoreSettings `type`
+
+##### Namespace
+
+ToolkitCore
+
+##### Summary
+
+Main Settings class that contains fields for ToolkitCore
+
+<a name='F-ToolkitCore-ToolkitCoreSettings-allowWhispers'></a>
+### allowWhispers `constants`
+
+##### Summary
+
+Field that contains bool for whether Viewers are allowed to whisper messages
+
+<a name='F-ToolkitCore-ToolkitCoreSettings-forceWhispers'></a>
+### forceWhispers `constants`
+
+##### Summary
+
+Field that contains bool for whether Viewers must whisper messages
+
+<a name='F-ToolkitCore-ToolkitCoreSettings-mixerConnectOnStartup'></a>
+### mixerConnectOnStartup `constants`
+
+##### Summary
+
+Field that contains bool for whether Mixer WebSocket should automatically connect upon game startup
+
+<a name='F-ToolkitCore-ToolkitCoreSettings-mixerUsername'></a>
+### mixerUsername `constants`
+
+##### Summary
+
+Field that contains username of the Mixer Channel to connect the Mixer WebSocket to
+
+<a name='F-ToolkitCore-ToolkitCoreSettings-sendMessageToChatOnStartup'></a>
+### sendMessageToChatOnStartup `constants`
+
+##### Summary
+
+Field that contains bool for if WebSockets should send a chat message to streaming platforms on connection
+
+<a name='F-ToolkitCore-ToolkitCoreSettings-twitchBotUsername'></a>
+### twitchBotUsername `constants`
+
+##### Summary
+
+Field that contains the name of account to connect with to the Twitch Websocket
+
+<a name='F-ToolkitCore-ToolkitCoreSettings-twitchChannelUsername'></a>
+### twitchChannelUsername `constants`
+
+##### Summary
+
+Field that contains the channel username to connect the Twitch WebSocket to
+
+<a name='F-ToolkitCore-ToolkitCoreSettings-twitchConnectOnStartup'></a>
+### twitchConnectOnStartup `constants`
+
+##### Summary
+
+Field that contains bool for whether Twitch WebSocket should automatically connect upon game startup
+
+<a name='T-ToolkitCore-Models-Viewer'></a>
+## Viewer `type`
+
+##### Namespace
+
+ToolkitCore.Models
+
+##### Summary
+
+Main Viewer Class that holds properties of a Viewer
+
+<a name='M-ToolkitCore-Models-Viewer-#ctor'></a>
+### #ctor() `constructor`
+
+##### Summary
+
+Constructor for Viewer that adds itself to the single instance of ViewerList object if it exists
+
+##### Parameters
+
+This constructor has no parameters.
+
+<a name='P-ToolkitCore-Models-Viewer-LastSeenAt'></a>
+### LastSeenAt `property`
+
+##### Summary
+
+Property containing FileTime long value of the last message a viewer sent
+
+<a name='P-ToolkitCore-Models-Viewer-Service'></a>
+### Service `property`
+
+##### Summary
+
+Property containing the Service the Viewer belongs to
+
+<a name='P-ToolkitCore-Models-Viewer-UserId'></a>
+### UserId `property`
+
+##### Summary
+
+Property containing a unique numerical integer provided by their streaming platform that identifies that user
+
+<a name='P-ToolkitCore-Models-Viewer-Username'></a>
+### Username `property`
+
+##### Summary
+
+Property containing the username of the Viewer
+
+<a name='M-ToolkitCore-Models-Viewer-LastSeen'></a>
+### LastSeen() `method`
+
+##### Summary
+
+Method for returning a DateTime of the last message a viewer sent
+
+##### Returns
+
+DateTime
+
+##### Parameters
+
+This method has no parameters.
 
 <a name='T-ToolkitCore-Controllers-ViewerController'></a>
 ## ViewerController `type`
@@ -722,3 +1057,28 @@ Method to check if viewer previously exists
 | ---- | ---- | ----------- |
 | service | [ToolkitCore.Models.Services.Service](#T-ToolkitCore-Models-Services-Service 'ToolkitCore.Models.Services.Service') | Enum for different streaming platforms |
 | username | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | String of the username of the requested viewer |
+
+<a name='T-ToolkitCore-Models-ViewerList'></a>
+## ViewerList `type`
+
+##### Namespace
+
+ToolkitCore.Models
+
+##### Summary
+
+Main ViewerList class that contains a static instance of Viewers and a single instance of ViewerList
+
+<a name='P-ToolkitCore-Models-ViewerList-All'></a>
+### All `property`
+
+##### Summary
+
+Property containing a list of Viewers
+
+<a name='P-ToolkitCore-Models-ViewerList-Instance'></a>
+### Instance `property`
+
+##### Summary
+
+Property containing a single instance of ViewerList
